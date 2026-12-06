@@ -17,7 +17,8 @@
     "test": "jest",
     "test:watch": "jest --watch",
     "test:cov": "jest --coverage",
-    "test:e2e": "jest --config ./test/jest-e2e.json"
+    "test:e2e": "jest --config ./test/jest-e2e.json",
+    "prisma:seed": "prisma db seed"
   },
   "dependencies": {
     "@nestjs/common": "^10.0.0",
@@ -35,6 +36,7 @@
     "dotenv": "^16.0.0",
     "passport": "^0.6.0",
     "passport-jwt": "^4.0.0",
+    "passport-local": "^1.0.0",
     "reflect-metadata": "^0.1.13",
     "rxjs": "^7.8.0",
     "swagger-ui-express": "^5.0.0"
@@ -47,8 +49,13 @@
     "@types/jest": "^29.0.0",
     "@types/node": "^20.0.0",
     "@types/passport-jwt": "^3.0.0",
+    "@types/passport-local": "^1.0.38",
     "@types/swagger-ui-express": "^4.1.0",
     "prisma": "^5.0.0",
+    "ts-node": "^10.9.2",
     "typescript": "^5.0.0"
+  },
+  "prisma": {
+    "seed": "ts-node prisma/seed.ts"
   }
 }

@@ -1,5 +1,5 @@
-import { NestFactory } from '@nestjs/core';
-import { ValidationPipe } from '@nestjs/common';
+import { NestFactory, Reflector } from '@nestjs/core';
+import { ClassSerializerInterceptor, ValidationPipe } from '@nestjs/common';
 import { SwaggerModule, DocumentBuilder } from '@nestjs/swagger';
 import { AppModule } from './app.module';
 
@@ -17,6 +17,9 @@ async function bootstrap() {
       transform: true,
     }),
   );
+
+  // Aplica @Exclude() en las respuestas (evita exponer el hash de la contraseña)
+  app.useGlobalInterceptors(new ClassSerializerInterceptor(app.get(Reflector)));
 
   // Configuración de CORS (se ajusta en producción según FRONTEND_URL)
   app.enableCors({
