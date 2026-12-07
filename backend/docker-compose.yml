@@ -34,8 +34,6 @@ services:
       - FRONTEND_URL=http://localhost:5173
     ports:
       - "3000:3000"
-    volumes:
-      - ./dist:/app/dist
     command: sh -c "npx prisma migrate deploy && npm run start:prod"
 
 volumes:

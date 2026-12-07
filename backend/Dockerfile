@@ -2,6 +2,9 @@ FROM node:20-alpine
 
 WORKDIR /app
 
+# OpenSSL: requerido por los motores de Prisma en Alpine
+RUN apk add --no-cache openssl
+
 # Copiar archivos de dependencias primero para caché de capas
 COPY package*.json ./
 COPY prisma ./prisma/
