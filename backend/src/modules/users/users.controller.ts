@@ -23,7 +23,7 @@ export class UsersController {
   constructor(private readonly usersService: UsersService) {}
 
   @Post()
-  @Roles(Role.ADMINISTRADOR, Role.COORDINADOR)
+  @Roles(Role.ADMINISTRADOR)
   create(@Body() createUserDto: CreateUserDto): Promise<UserEntity> {
     return this.usersService.create(createUserDto);
   }
@@ -41,7 +41,7 @@ export class UsersController {
   }
 
   @Patch(':id')
-  @Roles(Role.ADMINISTRADOR, Role.COORDINADOR)
+  @Roles(Role.ADMINISTRADOR)
   update(
     @Param('id') id: string,
     @Body() updateUserDto: UpdateUserDto,
