@@ -25,3 +25,32 @@ export interface UserInput {
   area: string
   password?: string
 }
+
+export interface RegisterInput {
+  name: string
+  email: string
+  area: string
+  password: string
+}
+
+export const CATEGORIES = ['HARDWARE', 'SOFTWARE', 'RED', 'INFRAESTRUCTURA', 'OTRO'] as const
+export type IncidentCategory = (typeof CATEGORIES)[number]
+
+export const PRIORITIES = ['BAJA', 'MEDIA', 'ALTA'] as const
+export type IncidentPriority = (typeof PRIORITIES)[number]
+
+export type IncidentStatus = 'PENDIENTE' | 'ASIGNADA' | 'EN_PROCESO' | 'RESUELTA'
+
+export interface IncidentInput {
+  description: string
+  category: IncidentCategory
+  priority: IncidentPriority
+}
+
+export interface Incident extends IncidentInput {
+  id: string
+  status: IncidentStatus
+  requester: { id: string; name: string }
+  assignee: { id: string; name: string } | null
+  createdAt: string
+}

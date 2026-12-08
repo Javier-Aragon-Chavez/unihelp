@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import { Navigate } from 'react-router-dom'
+import { Link, Navigate } from 'react-router-dom'
 import { useAuth } from '../auth/context'
 
 export function LoginPage() {
@@ -31,6 +31,7 @@ export function LoginPage() {
         {error && <p role="alert">{error}</p>}
         <button disabled={sending}>{sending ? 'Entrando…' : 'Iniciar sesión'}</button>
       </form>
+      <p><Link to="/registro">Crear una cuenta</Link></p>
     </main>
   )
 }

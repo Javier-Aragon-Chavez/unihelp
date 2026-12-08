@@ -1,5 +1,5 @@
 import { createContext, useContext } from 'react'
-import type { SessionUser } from '../api/types'
+import type { RegisterInput, SessionUser } from '../api/types'
 
 export interface Session {
   token: string
@@ -9,6 +9,7 @@ export interface Session {
 export interface AuthContextValue {
   session: Session | null
   login: (email: string, password: string) => Promise<void>
+  register: (input: RegisterInput) => Promise<void>
   logout: () => void
 }
 

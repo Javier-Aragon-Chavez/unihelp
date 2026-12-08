@@ -14,6 +14,27 @@ enum Role {
   ADMINISTRADOR
 }
 
+enum IncidentCategory {
+  HARDWARE
+  SOFTWARE
+  RED
+  INFRAESTRUCTURA
+  OTRO
+}
+
+enum IncidentPriority {
+  BAJA
+  MEDIA
+  ALTA
+}
+
+enum IncidentStatus {
+  PENDIENTE
+  ASIGNADA
+  EN_PROCESO
+  RESUELTA
+}
+
 model User {
   id        String   @id @default(uuid())
   email     String   @unique
@@ -25,6 +46,42 @@ model User {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
+  reportedIncidents Incident[]        @relation("IncidentRequester")
+  assignedIncidents Incident[]        @relation("IncidentAssignee")
+  historyEntries    IncidentHistory[]
+
   @@index([email])
   @@index([role])
+}
+
+model Incident {
+  id          String           @id @default(uuid())
+  description String
+  category    IncidentCategory
+  priority    IncidentPriority
+  status      IncidentStatus   @default(PENDIENTE)
+  requesterId String
+  requester   User             @relation("IncidentRequester", fields: [requesterId], references: [id])
+  assigneeId  String?
+  assignee    User?            @relation("IncidentAssignee", fields: [assigneeId], references: [id])
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+  history     IncidentHistory[]
+
+  @@index([requesterId])
+  @@index([assigneeId])
+  @@index([status])
+}
+
+model IncidentHistory {
+  id         String         @id @default(uuid())
+  incidentId String
+  incident   Incident       @relation(fields: [incidentId], references: [id], onDelete: Cascade)
+  authorId   String
+  author     User           @relation(fields: [authorId], references: [id])
+  status     IncidentStatus
+  comment    String?
+  createdAt  DateTime       @default(now())
+
+  @@index([incidentId])
 }
