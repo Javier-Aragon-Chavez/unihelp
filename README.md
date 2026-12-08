@@ -5,7 +5,7 @@ Aplicación web para registrar, asignar y dar seguimiento a reportes de fallas y
 ## Arquitectura
 - **Patrón:** Monolítica modular
 - **Backend:** NestJS (TypeScript) + PostgreSQL + Prisma ORM + JWT (RBAC)
-- **Frontend:** React + Vite (pendiente de implementar en Fase 2)
+- **Frontend:** React + Vite (login y gestión de usuarios; ver `frontend/README.md`)
 - **Despliegue:** Docker + Docker Compose
 
 ## Estructura del repositorio
@@ -78,7 +78,7 @@ El backend estará disponible en `http://localhost:3000` y la documentación Swa
 | Stack tecnológico | ✅ Completado | NestJS, PostgreSQL, Prisma, React, JWT, Docker |
 | Plan de desarrollo | ✅ Completado | 3 fases, 22 tareas identificadas |
 | Fase 1: Backend | 🚧 En progreso | Tareas F1-01 a F1-03 completadas |
-| Fase 2: Frontend | ⏳ Pendiente | Interfaces por rol |
+| Fase 2: Frontend | 🚧 En progreso | Login, rutas por rol y gestión de usuarios |
 | Fase 3: Integración | ⏳ Pendiente | Docker, pruebas E2E, documentación |
 
 ## Licencia
