@@ -4,6 +4,7 @@ import {
 } from '@nestjs/common';
 import { UsersService } from '../users/users.service';
 import { JwtService } from '@nestjs/jwt';
+import { Role } from '@prisma/client';
 import { LoginDto } from './dto/login.dto';
 import { AuthResponseDto } from './dto/auth-response.dto';
 import { RegisterDto } from './dto/register.dto';
@@ -39,7 +40,9 @@ export class AuthService {
   }
 
   async register(registerDto: RegisterDto): Promise<AuthResponseDto> {
-    const user = await this.usersService.create(registerDto);
+    // Campos explícitos y rol fijo: un campo nuevo en el DTO no puede escalar privilegios
+    const { email, password, name, area } = registerDto;
+    const user = await this.usersService.create({ email, password, name, area, role: Role.SOLICITANTE });
     return this.buildSession(user);
   }
 

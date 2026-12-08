@@ -41,6 +41,14 @@ export type IncidentPriority = (typeof PRIORITIES)[number]
 
 export type IncidentStatus = 'PENDIENTE' | 'ASIGNADA' | 'EN_PROCESO' | 'RESUELTA'
 
+export interface HistoryEntry {
+  id: string
+  status: IncidentStatus
+  comment: string | null
+  author: { id: string; name: string }
+  createdAt: string
+}
+
 export interface IncidentInput {
   description: string
   category: IncidentCategory

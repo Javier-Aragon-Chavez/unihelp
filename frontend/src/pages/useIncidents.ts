@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import { ApiError } from '../api/client'
 import { incidentsApi } from '../api/incidents'
-import type { Incident, IncidentInput } from '../api/types'
+import type { Incident, IncidentInput, User } from '../api/types'
+import { usersApi } from '../api/users'
 import { useAuth } from '../auth/context'
 
 export function useIncidents() {
@@ -22,11 +23,24 @@ export function useIncidents() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [api])
 
-  /** Registra una incidencia y recarga la lista. Devuelve false si falla. */
-  async function create(input: IncidentInput) {
+  // Solo quien asigna necesita la lista de técnicos
+  const canAssign = session?.user.role === 'COORDINADOR' || session?.user.role === 'ADMINISTRADOR'
+  const [technicians, setTechnicians] = useState<User[]>([])
+
+  useEffect(() => {
+    if (!canAssign) return
+    usersApi(session?.token ?? '')
+      .list()
+      .then((users) => setTechnicians(users.filter((user) => user.role === 'TECNICO' && user.isActive)))
+      .catch(handleError)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [api, canAssign])
+
+  /** Ejecuta un cambio y recarga la lista. Devuelve false si falla. */
+  async function mutate(action: (client: typeof api) => Promise<unknown>) {
     setError('')
     try {
-      await api.create(input)
+      await action(api)
       setIncidents(await api.list())
       return true
     } catch (cause) {
@@ -35,5 +49,12 @@ export function useIncidents() {
     }
   }
 
-  return { incidents, error, create }
+  const create = (input: IncidentInput) => mutate((client) => client.create(input))
+  const loadHistory = (id: string) =>
+    api.history(id).catch((cause: unknown) => {
+      handleError(cause)
+      return []
+    })
+
+  return { incidents, error, create, mutate, loadHistory, technicians, canAssign, userId: session?.user.id }
 }
