@@ -46,6 +46,11 @@ export class UsersService {
     return new UserEntity(user);
   }
 
+  async findById(id: string): Promise<UserEntity | null> {
+    const user = await this.prisma.user.findUnique({ where: { id } });
+    return user ? new UserEntity(user) : null;
+  }
+
   async findByEmail(email: string): Promise<UserEntity | null> {
     const user = await this.prisma.user.findUnique({ where: { email } });
     if (!user) {
