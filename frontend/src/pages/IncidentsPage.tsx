@@ -1,6 +1,7 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
 import type { HistoryEntry } from '../api/types'
+import { Badge } from '../Badge'
+import { label } from '../labels'
 import { IncidentActions } from './IncidentActions'
 import { IncidentForm } from './IncidentForm'
 import { IncidentHistory } from './IncidentHistory'
@@ -17,9 +18,10 @@ export function IncidentsPage() {
 
   return (
     <main>
-      <p><Link to="/">← Inicio</Link></p>
       <h1>Incidencias</h1>
       {error && <p role="alert">{error}</p>}
+      {incidents.length === 0 && <p>No hay incidencias para mostrar.</p>}
+      <div className="card scroll">
       <table>
         <thead>
           <tr><th>Descripción</th><th>Categoría</th><th>Prioridad</th><th>Estado</th><th>Solicitante</th><th>Responsable</th><th>Fecha</th><th>Acciones</th></tr>
@@ -28,9 +30,9 @@ export function IncidentsPage() {
           {incidents.map((incident) => (
             <tr key={incident.id}>
               <td>{incident.description}</td>
-              <td>{incident.category}</td>
-              <td>{incident.priority}</td>
-              <td>{incident.status}</td>
+              <td>{label(incident.category)}</td>
+              <td><Badge value={incident.priority} /></td>
+              <td><Badge value={incident.status} /></td>
               <td>{incident.requester.name}</td>
               <td>{incident.assignee?.name ?? 'Sin asignar'}</td>
               <td>{new Date(incident.createdAt).toLocaleDateString()}</td>
@@ -49,6 +51,7 @@ export function IncidentsPage() {
           ))}
         </tbody>
       </table>
+      </div>
       {history && <IncidentHistory entries={history} onClose={() => setHistory(null)} />}
       <IncidentForm onSubmit={create} />
     </main>

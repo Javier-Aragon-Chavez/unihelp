@@ -1,17 +1,23 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
 import { ApiError, request } from '../api/client'
 import type { ReportSummary } from '../api/types'
 import { useAuth } from '../auth/context'
+import { label } from '../labels'
 
 function CountTable({ title, counts }: { title: string; counts: Record<string, number> }) {
+  const max = Math.max(1, ...Object.values(counts))
+
   return (
-    <section>
+    <section className="card">
       <h2>{title}</h2>
       <table>
         <tbody>
           {Object.entries(counts).map(([name, total]) => (
-            <tr key={name}><th scope="row">{name}</th><td>{total}</td></tr>
+            <tr key={name}>
+              <th scope="row">{label(name)}</th>
+              <td className="bar-cell"><div className="bar" style={{ width: `${(total / max) * 100}%` }} /></td>
+              <td>{total}</td>
+            </tr>
           ))}
         </tbody>
       </table>
@@ -37,23 +43,26 @@ export function ReportsPage() {
 
   return (
     <main>
-      <p><Link to="/">← Inicio</Link></p>
       <h1>Indicadores</h1>
       {error && <p role="alert">{error}</p>}
       {summary && (
         <>
-          <p>Total de incidencias: <strong>{summary.total}</strong></p>
-          <p>
-            Tiempo promedio de resolución:{' '}
-            <strong>
-              {summary.averageResolutionHours === null
-                ? 'sin incidencias resueltas'
-                : `${summary.averageResolutionHours.toFixed(1)} horas`}
-            </strong>
-          </p>
-          <CountTable title="Por estado" counts={summary.byStatus} />
-          <CountTable title="Por categoría" counts={summary.byCategory} />
-          <CountTable title="Por prioridad" counts={summary.byPriority} />
+          <div className="grid">
+            <div className="card">Total de incidencias<p className="stat">{summary.total}</p></div>
+            <div className="card">
+              Tiempo promedio de resolución
+              <p className="stat">
+                {summary.averageResolutionHours === null
+                  ? 'Sin datos'
+                  : `${summary.averageResolutionHours.toFixed(1)} h`}
+              </p>
+            </div>
+          </div>
+          <div className="grid">
+            <CountTable title="Por estado" counts={summary.byStatus} />
+            <CountTable title="Por categoría" counts={summary.byCategory} />
+            <CountTable title="Por prioridad" counts={summary.byPriority} />
+          </div>
         </>
       )}
     </main>

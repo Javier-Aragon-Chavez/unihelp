@@ -1,5 +1,6 @@
 import type { FormEvent } from 'react'
 import { ROLES, type Role, type User, type UserInput } from '../api/types'
+import { label } from '../labels'
 
 interface Props {
   user: User | null
@@ -25,7 +26,7 @@ export function UserForm({ user, onSubmit, onCancel }: Props) {
   }
 
   return (
-    <form onSubmit={handleSubmit}>
+    <form className="card" onSubmit={handleSubmit}>
       <h2>{user ? `Editar a ${user.name}` : 'Nuevo usuario'}</h2>
       <label>Nombre<input name="name" required defaultValue={user?.name} /></label>
       <label>Correo<input name="email" type="email" required defaultValue={user?.email} /></label>
@@ -33,7 +34,7 @@ export function UserForm({ user, onSubmit, onCancel }: Props) {
       <label>
         Rol
         <select name="role" defaultValue={user?.role ?? 'SOLICITANTE'}>
-          {ROLES.map((role) => <option key={role}>{role}</option>)}
+          {ROLES.map((role) => <option key={role} value={role}>{label(role)}</option>)}
         </select>
       </label>
       <label>

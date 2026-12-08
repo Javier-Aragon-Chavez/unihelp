@@ -1,13 +1,14 @@
 import type { HistoryEntry } from '../api/types'
+import { Badge } from '../Badge'
 
 export function IncidentHistory({ entries, onClose }: { entries: HistoryEntry[]; onClose: () => void }) {
   return (
-    <section>
+    <section className="card">
       <h2>Historial de atención</h2>
       <ol>
         {entries.map((entry) => (
           <li key={entry.id}>
-            {new Date(entry.createdAt).toLocaleString()}: <strong>{entry.status}</strong> por {entry.author.name}
+            {new Date(entry.createdAt).toLocaleString()}: <Badge value={entry.status} /> por {entry.author.name}
             {entry.comment && `. ${entry.comment}`}
           </li>
         ))}

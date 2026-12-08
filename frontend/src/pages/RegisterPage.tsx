@@ -30,7 +30,7 @@ export function RegisterPage() {
   return (
     <main className="narrow">
       <h1>Crear cuenta</h1>
-      <form onSubmit={handleSubmit}>
+      <form className="card" onSubmit={handleSubmit}>
         <label>Nombre<input name="name" required autoComplete="name" /></label>
         <label>Correo<input name="email" type="email" required autoComplete="username" /></label>
         <label>Área (opcional)<input name="area" /></label>

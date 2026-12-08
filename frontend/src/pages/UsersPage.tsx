@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
 import type { User, UserInput } from '../api/types'
+import { label } from '../labels'
 import { UserForm } from './UserForm'
 import { useUsers } from './useUsers'
 
@@ -21,9 +21,9 @@ export function UsersPage() {
 
   return (
     <main>
-      <p><Link to="/">← Inicio</Link></p>
       <h1>Usuarios</h1>
       {error && <p role="alert">{error}</p>}
+      <div className="card scroll">
       <table>
         <thead>
           <tr><th>Nombre</th><th>Correo</th><th>Rol</th><th>Estado</th><th>Acciones</th></tr>
@@ -33,7 +33,7 @@ export function UsersPage() {
             <tr key={user.id}>
               <td>{user.name}</td>
               <td>{user.email}</td>
-              <td>{user.role}</td>
+              <td>{label(user.role)}</td>
               <td>{user.isActive ? 'Activo' : 'Inactivo'}</td>
               <td>
                 <button onClick={() => setEditing(user)}>Editar</button>
@@ -45,6 +45,7 @@ export function UsersPage() {
           ))}
         </tbody>
       </table>
+      </div>
       <UserForm key={editing?.id ?? 'new'} user={editing} onSubmit={save} onCancel={() => setEditing(null)} />
     </main>
   )

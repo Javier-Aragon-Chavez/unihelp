@@ -25,7 +25,7 @@ export function LoginPage() {
   return (
     <main className="narrow">
       <h1>UniHelp</h1>
-      <form onSubmit={handleSubmit}>
+      <form className="card" onSubmit={handleSubmit}>
         <label>Correo<input name="email" type="email" required autoComplete="username" /></label>
         <label>Contraseña<input name="password" type="password" required autoComplete="current-password" /></label>
         {error && <p role="alert">{error}</p>}
