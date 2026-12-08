@@ -5,7 +5,7 @@ Aplicación web para registrar, asignar y dar seguimiento a reportes de fallas y
 ## Arquitectura
 - **Patrón:** Monolítica modular
 - **Backend:** NestJS (TypeScript) + PostgreSQL + Prisma ORM + JWT (RBAC)
-- **Frontend:** React + Vite (login y gestión de usuarios; ver `frontend/README.md`)
+- **Frontend:** React + Vite (TypeScript)
 - **Despliegue:** Docker + Docker Compose
 
 ## Estructura del repositorio
@@ -19,8 +19,9 @@ unihelp/
 │   ├── Dockerfile           # Imagen del backend
 │   ├── package.json         # Dependencias del backend
 │   └── .env.example         # Ejemplo de variables de entorno
-├── frontend/                # Código del cliente React (Fase 2)
-├── docs/                    # Documentación de usuario y operaciones
+├── frontend/                # Cliente React
+├── ANALISIS_PROBLEMA.md     # Requerimientos, reglas y alcance
+├── INFORME_EJECUCION.md     # Tareas realizadas y verificación
 ├── matriz_actores.md        # Análisis de actores y responsabilidades
 ├── PROPUESTA_ARQUITECTURA.MD  # Propuesta de arquitectura
 ├── PROPUESTA_STACK.MD       # Propuesta de stack tecnológico
@@ -30,33 +31,73 @@ unihelp/
 
 ## Requerimientos previos
 
-- Node.js 20+
-- npm o yarn
-- PostgreSQL 15+ (o Docker para despliegue contenedorizado)
+- Node.js 20.19+ o 22.12+ (lo exige Vite)
+- Docker Desktop (incluye Docker Compose)
+- Git
 
-## Inicio rápido (backend)
+## Instalación
 
 ```bash
-# 1. Clonar el repositorio
-git clone <URL_DEL_REPOSITORIO>
-cd unihelp/backend
+git clone https://github.com/Javier-Aragon-Chavez/unihelp
+cd unihelp
+```
 
-# 2. Instalar dependencias
+### 1. Backend y base de datos
+
+```bash
+cd backend
+cp .env.example .env     # define SEED_ADMIN_EMAIL y SEED_ADMIN_PASSWORD
+docker compose up -d --build
 npm install
+npm run prisma:generate
+npm run prisma:seed      # crea el administrador inicial
+```
 
-# 3. Configurar variables de entorno
-cp .env.example .env
-# Editar .env con los valores adecuados (NUNCA subir .env al repositorio)
+El contenedor aplica las migraciones al arrancar.
 
-# 4. Generar cliente de Prisma y aplicar migraciones
-npx prisma generate
+- API: `http://localhost:3000/api`
+- Estado: `http://localhost:3000/api/health`
+- Swagger: `http://localhost:3000/api/docs`
+
+### 2. Frontend
+
+En otra terminal, desde la raíz:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Abre `http://localhost:5173`.
+
+## Primer uso
+
+1. Entra con el administrador definido en `backend/.env`.
+2. En **Usuarios**, crea un Técnico y un Coordinador.
+3. En **Crear una cuenta** (sin sesión iniciada), registra un Solicitante.
+4. El Solicitante registra una incidencia en **Incidencias**.
+5. El Coordinador la asigna al Técnico.
+6. El Técnico inicia la atención y la marca como resuelta.
+7. Revisa el **Historial** y, como Coordinador o Administrador, los **Indicadores**.
+
+## Desarrollo sin contenedor para el backend
+
+```bash
+cd backend
+docker compose up -d postgres
+npm install
 npx prisma migrate dev
-
-# 5. Iniciar en modo desarrollo
 npm run start:dev
 ```
 
-El backend estará disponible en `http://localhost:3000` y la documentación Swagger en `http://localhost:3000/api/docs`.
+## Solución de problemas
+
+| Síntoma | Solución |
+|---------|----------|
+| Puerto 3000, 5173 o 5432 ocupado | Cierra el programa que lo usa. |
+| El login falla con el administrador | Ejecuta `npm run prisma:seed`. El seed no cambia la contraseña de un administrador que ya existe. |
+| Cambios del backend que no se ven | `docker compose up -d --build backend` |
 
 ## Reglas de trabajo con Git
 
@@ -68,18 +109,9 @@ El backend estará disponible en `http://localhost:3000` y la documentación Swa
 4. **Mantener README actualizado:** Actualizar este archivo cuando cambie la estructura, dependencias o instrucciones de despliegue.
 5. **Participación del equipo:** Cada integrante debe hacer commits en el repositorio y revisar los pull requests de los demás.
 
-## Estados del proyecto
+## Estado del proyecto
 
-| Fase | Estado | Descripción |
-|------|--------|-------------|
-| Análisis de requisitos | ✅ Completado | Problema, objetivos, requisitos funcionales y no funcionales |
-| Matriz de actores | ✅ Completado | Actores, responsabilidades, permisos y conflictos |
-| Arquitectura | ✅ Completado | Monolítica modular seleccionada |
-| Stack tecnológico | ✅ Completado | NestJS, PostgreSQL, Prisma, React, JWT, Docker |
-| Plan de desarrollo | ✅ Completado | 3 fases, 22 tareas identificadas |
-| Fase 1: Backend | 🚧 En progreso | Tareas F1-01 a F1-03 completadas |
-| Fase 2: Frontend | 🚧 En progreso | Login, rutas por rol y gestión de usuarios |
-| Fase 3: Integración | ⏳ Pendiente | Docker, pruebas E2E, documentación |
+Funciona: registro e inicio de sesión, incidencias, asignación, estados, historial, indicadores y administración de usuarios. El alcance y lo pendiente están en `ANALISIS_PROBLEMA.md` e `INFORME_EJECUCION.md`.
 
 ## Licencia
 
