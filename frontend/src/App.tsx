@@ -5,6 +5,7 @@ import { HomePage } from './pages/HomePage'
 import { IncidentsPage } from './pages/IncidentsPage'
 import { LoginPage } from './pages/LoginPage'
 import { RegisterPage } from './pages/RegisterPage'
+import { ReportsPage } from './pages/ReportsPage'
 import { UsersPage } from './pages/UsersPage'
 
 export default function App() {
@@ -17,6 +18,9 @@ export default function App() {
           <Route element={<ProtectedRoute />}>
             <Route path="/incidencias" element={<IncidentsPage />} />
             <Route path="/" element={<HomePage />} />
+          </Route>
+          <Route element={<ProtectedRoute roles={['COORDINADOR', 'ADMINISTRADOR']} />}>
+            <Route path="/indicadores" element={<ReportsPage />} />
           </Route>
           <Route element={<ProtectedRoute roles={['ADMINISTRADOR']} />}>
             <Route path="/usuarios" element={<UsersPage />} />

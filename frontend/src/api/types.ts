@@ -41,6 +41,14 @@ export type IncidentPriority = (typeof PRIORITIES)[number]
 
 export type IncidentStatus = 'PENDIENTE' | 'ASIGNADA' | 'EN_PROCESO' | 'RESUELTA'
 
+export interface ReportSummary {
+  total: number
+  byStatus: Record<IncidentStatus, number>
+  byCategory: Record<IncidentCategory, number>
+  byPriority: Record<IncidentPriority, number>
+  averageResolutionHours: number | null
+}
+
 export interface HistoryEntry {
   id: string
   status: IncidentStatus
